@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Fun Facts for Cutuss</title>
+<title>Fun Facts for Cutus</title>
 
 <style>
   body {
@@ -26,7 +26,6 @@
 
   h1 {
     margin-top: 0;
-    font-size: 1.8rem;
   }
 
   .question {
@@ -37,7 +36,7 @@
   button {
     width: 100%;
     padding: 10px;
-    margin: 8px 0;
+    margin: 10px 0;
     background: #2e3470;
     color: #fff;
     border: none;
@@ -52,8 +51,8 @@
 
   .info {
     margin-top: 15px;
-    opacity: 0.95;
     line-height: 1.55;
+    opacity: 0.95;
   }
 
   .counter {
@@ -65,78 +64,116 @@
 
 <body>
 
-<div class="card">
-  <h1>Hello Cutuss 👋</h1>
-  <p>
-    You love history, geography, and facts that make you pause —  
-    so here’s a set that actually makes you think.  
-    No tricks. No rush. Just fun.
-  </p>
+<div class="card" id="app"></div>
 
-  <div class="counter" id="counter"></div>
-  <div class="question" id="question"></div>
-
-  <button onclick="answer(true)">True</button>
-  <button onclick="answer(false)">False</button>
-
-  <div class="info" id="info"></div>
-</div>
+<!-- Sounds -->
+<audio id="clickSound" src="https://assets.mixkit.co/sfx/preview/mixkit-select-click-1109.mp3"></audio>
+<audio id="correctSound" src="https://assets.mixkit.co/sfx/preview/mixkit-correct-answer-tone-2870.mp3"></audio>
+<audio id="wrongSound" src="https://assets.mixkit.co/sfx/preview/mixkit-wrong-answer-fail-notification-946.mp3"></audio>
 
 <script>
 const questions = [
   ["Sudan has more pyramids than Egypt.", true, "Sudan has over 200 Nubian pyramids, far more than Egypt, though they’re smaller and less famous."],
-  ["You are closer to space while flying than standing at sea level.", true, "Commercial planes cruise around 11 km high, much closer to the edge of space than we usually imagine."],
-  ["There are active volcanoes in Antarctica.", true, "Mount Erebus is an active volcano located on Ross Island."],
+  ["You are closer to space while flying than standing at sea level.", true, "Commercial planes cruise around 11 km high."],
+  ["There are active volcanoes in Antarctica.", true, "Mount Erebus is an active volcano on Ross Island."],
   ["Istanbul is the capital of Turkey.", false, "Ankara has been Turkey’s capital since 1923."],
-  ["More people live above the equator than below it.", true, "Roughly 90% of the world’s population lives in the Northern Hemisphere."],
-  ["A straight line from Chile to China stays inside the Earth.", false, "The straight chord would exit the Earth’s surface due to its curvature."],
-  ["Africa is the only continent in all four hemispheres.", true, "It crosses the equator and the prime meridian."],
-  ["Oxford University is older than the Aztec Empire.", true, "Oxford was teaching by 1096; the Aztec Empire began in 1428."],
-  ["Russia and the United States share a land border.", false, "They’re separated by about 3.8 km of water between the Diomede Islands."],
-  ["There are places on Earth where gravity is weaker.", true, "Gravity varies slightly due to differences in Earth’s mass distribution."],
-  ["The equator is the hottest region on Earth.", false, "Deserts and altitude play a larger role than latitude alone."],
-  ["Europe is the second-largest continent.", false, "Europe is the second-smallest after Australia."],
-  ["The Great Wall is the longest man-made structure ever built.", false, "Road networks far exceed it in total length."],
-  ["All time zones are exactly one hour apart.", false, "Some regions use 30- or 45-minute offsets."],
-  ["Deserts are defined by temperature.", false, "They’re defined by low precipitation."],
-  ["Africa has fewer time zones than Europe.", false, "Africa spans more time zones due to its width."],
-  ["The Moon has never had earthquakes.", false, "The Moon experiences moonquakes caused by tidal forces."],
-  ["Maps are neutral representations of geography.", false, "Maps reflect political power, perspective, and projection choices."],
+  ["More people live above the equator than below it.", true, "About 90% of the world’s population lives in the Northern Hemisphere."],
+  ["A straight line from Chile to China stays inside the Earth.", false, "The straight chord would exit the Earth’s surface due to curvature."],
+  ["Africa is the only continent in all four hemispheres.", true, "It crosses both the equator and the prime meridian."],
+  ["Oxford University is older than the Aztec Empire.", true, "Oxford dates back to 1096; the Aztec Empire began in 1428."],
+  ["Russia and the United States share a land border.", false, "They’re separated by about 3.8 km of water at the Diomede Islands."],
+  ["There are places on Earth where gravity is weaker.", true, "Gravity varies slightly due to Earth’s uneven mass distribution."],
+  ["The equator is the hottest region on Earth.", false, "Climate depends on more than latitude alone."],
+  ["Europe is the second-largest continent.", false, "Europe is the second-smallest continent."],
+  ["The Great Wall is the longest man-made structure ever built.", false, "Road networks exceed it in total length."],
+  ["All time zones are exactly one hour apart.", false, "Some are offset by 30 or 45 minutes."],
+  ["Deserts are defined by temperature.", false, "They’re defined by low rainfall."],
+  ["Africa has fewer time zones than Europe.", false, "Africa spans more time zones."],
+  ["The Moon has never had earthquakes.", false, "The Moon experiences moonquakes."],
+  ["Maps are neutral representations of geography.", false, "Maps reflect politics, power, and projection choices."],
   ["Every country has access to the sea or a river border.", false, "Some countries are completely landlocked."],
   ["The prime meridian was always agreed to be in Greenwich.", false, "It was internationally agreed upon only in 1884."]
 ];
 
 let index = 0;
+let answered = false;
 
-const questionEl = document.getElementById("question");
-const infoEl = document.getElementById("info");
-const counterEl = document.getElementById("counter");
+const app = document.getElementById("app");
+const clickSound = document.getElementById("clickSound");
+const correctSound = document.getElementById("correctSound");
+const wrongSound = document.getElementById("wrongSound");
 
-function load() {
-  questionEl.textContent = questions[index][0];
-  counterEl.textContent = `Question ${index + 1} of 20`;
-  infoEl.textContent = "";
+function intro() {
+  app.innerHTML = `
+    <h1>Hello Cutusss</h1>
+    <p>
+      You love history, geography, and random facts —  
+      so I made something fun for your brain.<br><br>
+      Let's see how many you know hehe.
+    </p>
+    <button onclick="start()">Lessgooo 🚀</button>
+  `;
+}
+
+function start() {
+  clickSound.play();
+  index = 0;
+  loadQuestion();
+}
+
+function loadQuestion() {
+  answered = false;
+  const q = questions[index];
+  app.innerHTML = `
+    <div class="counter">Question ${index + 1} of ${questions.length}</div>
+    <div class="question">${q[0]}</div>
+
+    <button onclick="answer(true)">True</button>
+    <button onclick="answer(false)">False</button>
+
+    <div class="info" id="info"></div>
+  `;
 }
 
 function answer(choice) {
+  if (answered) return;
+  answered = true;
+
+  clickSound.play();
   const correct = questions[index][1];
   const info = questions[index][2];
-  infoEl.textContent = (choice === correct ? "Correct. " : "Not quite. ") + info;
+  const infoEl = document.getElementById("info");
 
-  setTimeout(() => {
-    index++;
-    if (index < questions.length) {
-      load();
-    } else {
-      questionEl.textContent = "That’s all 🙂";
-      counterEl.textContent = "";
-      infoEl.textContent = "I knew this would be your kind of fun.";
-    }
-  }, 1400);
+  if (choice === correct) {
+    correctSound.play();
+    infoEl.innerHTML = "<strong>Correct.</strong> " + info;
+  } else {
+    wrongSound.play();
+    infoEl.innerHTML = "<strong>Not quite.</strong> " + info;
+  }
+
+  app.innerHTML += `<button onclick="next()">Next →</button>`;
 }
 
-load();
+function next() {
+  clickSound.play();
+  index++;
+  if (index < questions.length) {
+    loadQuestion();
+  } else {
+    app.innerHTML = `
+      <h1>That’s it 🙂</h1>
+      <p>
+        I knew this would be your kind of fun.<br>
+        Thanks for playing 💙
+      </p>
+    `;
+  }
+}
+
+intro();
 </script>
 
 </body>
 </html>
+
