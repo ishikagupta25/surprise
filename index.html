@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Fun Facts for Cutuss</title>
+
+<style>
+  body {
+    margin: 0;
+    background: #0f1220;
+    color: #eaeaf0;
+    font-family: system-ui, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+
+  .card {
+    width: 620px;
+    padding: 32px;
+    background: #181c3a;
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+  }
+
+  h1 {
+    margin-top: 0;
+    font-size: 1.8rem;
+  }
+
+  .question {
+    font-size: 1.2rem;
+    margin: 22px 0;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    background: #2e3470;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+  }
+
+  button:hover {
+    background: #4149a6;
+  }
+
+  .info {
+    margin-top: 15px;
+    opacity: 0.95;
+    line-height: 1.55;
+  }
+
+  .counter {
+    opacity: 0.6;
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <h1>Hello Cutuss 👋</h1>
+  <p>
+    You love history, geography, and facts that make you pause —  
+    so here’s a set that actually makes you think.  
+    No tricks. No rush. Just fun.
+  </p>
+
+  <div class="counter" id="counter"></div>
+  <div class="question" id="question"></div>
+
+  <button onclick="answer(true)">True</button>
+  <button onclick="answer(false)">False</button>
+
+  <div class="info" id="info"></div>
+</div>
+
+<script>
+const questions = [
+  ["Sudan has more pyramids than Egypt.", true, "Sudan has over 200 Nubian pyramids, far more than Egypt, though they’re smaller and less famous."],
+  ["You are closer to space while flying than standing at sea level.", true, "Commercial planes cruise around 11 km high, much closer to the edge of space than we usually imagine."],
+  ["There are active volcanoes in Antarctica.", true, "Mount Erebus is an active volcano located on Ross Island."],
+  ["Istanbul is the capital of Turkey.", false, "Ankara has been Turkey’s capital since 1923."],
+  ["More people live above the equator than below it.", true, "Roughly 90% of the world’s population lives in the Northern Hemisphere."],
+  ["A straight line from Chile to China stays inside the Earth.", false, "The straight chord would exit the Earth’s surface due to its curvature."],
+  ["Africa is the only continent in all four hemispheres.", true, "It crosses the equator and the prime meridian."],
+  ["Oxford University is older than the Aztec Empire.", true, "Oxford was teaching by 1096; the Aztec Empire began in 1428."],
+  ["Russia and the United States share a land border.", false, "They’re separated by about 3.8 km of water between the Diomede Islands."],
+  ["There are places on Earth where gravity is weaker.", true, "Gravity varies slightly due to differences in Earth’s mass distribution."],
+  ["The equator is the hottest region on Earth.", false, "Deserts and altitude play a larger role than latitude alone."],
+  ["Europe is the second-largest continent.", false, "Europe is the second-smallest after Australia."],
+  ["The Great Wall is the longest man-made structure ever built.", false, "Road networks far exceed it in total length."],
+  ["All time zones are exactly one hour apart.", false, "Some regions use 30- or 45-minute offsets."],
+  ["Deserts are defined by temperature.", false, "They’re defined by low precipitation."],
+  ["Africa has fewer time zones than Europe.", false, "Africa spans more time zones due to its width."],
+  ["The Moon has never had earthquakes.", false, "The Moon experiences moonquakes caused by tidal forces."],
+  ["Maps are neutral representations of geography.", false, "Maps reflect political power, perspective, and projection choices."],
+  ["Every country has access to the sea or a river border.", false, "Some countries are completely landlocked."],
+  ["The prime meridian was always agreed to be in Greenwich.", false, "It was internationally agreed upon only in 1884."]
+];
+
+let index = 0;
+
+const questionEl = document.getElementById("question");
+const infoEl = document.getElementById("info");
+const counterEl = document.getElementById("counter");
+
+function load() {
+  questionEl.textContent = questions[index][0];
+  counterEl.textContent = `Question ${index + 1} of 20`;
+  infoEl.textContent = "";
+}
+
+function answer(choice) {
+  const correct = questions[index][1];
+  const info = questions[index][2];
+  infoEl.textContent = (choice === correct ? "Correct. " : "Not quite. ") + info;
+
+  setTimeout(() => {
+    index++;
+    if (index < questions.length) {
+      load();
+    } else {
+      questionEl.textContent = "That’s all 🙂";
+      counterEl.textContent = "";
+      infoEl.textContent = "I knew this would be your kind of fun.";
+    }
+  }, 1400);
+}
+
+load();
+</script>
+
+</body>
+</html>
